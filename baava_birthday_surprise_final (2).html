@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f9dce9">
+<title>A Little Pink World for Baava ❤️</title>
+<style>
+:root{--pink:#ffb6d2;--rose:#e6004f;--lav:#ffd6e5;--ink:#76203f;--gold:#ff8eaa}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#ffd0e2 0,transparent 34%),radial-gradient(circle at 85% 80%,#ff9fbe 0,transparent 35%),linear-gradient(145deg,#ffe2ee,#ffb9d2 55%,#fff0f6);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit}
+#app{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px 14px;position:relative;overflow:hidden}
+.sparkle{position:fixed;pointer-events:none;opacity:.55;animation:float 8s ease-in-out infinite;font-size:20px}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-24px) rotate(15deg)}}
+.panel{width:min(680px,100%);background:#fff8fbdc;border:1px solid #fff;border-radius:28px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 55px #9f719126;text-align:center;position:relative;z-index:1;backdrop-filter:blur(8px);animation:appear .65s ease}
+@keyframes appear{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:none}}
+.kicker{letter-spacing:3px;text-transform:uppercase;font:700 11px Arial,sans-serif;color:#d41455}
+h1{font-size:clamp(30px,7vw,48px);line-height:1.12;margin:12px 0;color:#d41455}
+h2{font-size:clamp(25px,6vw,36px);margin:12px 0;color:#d41455}
+p{font-size:17px;line-height:1.75;margin:12px auto;max-width:540px}
+.small{font:13px Arial,sans-serif;color:#9b7c91;line-height:1.6}
+.emoji{font-size:58px;margin:8px 0 14px;display:block;filter:drop-shadow(0 8px 10px #d9a9c455)}
+.btn{border:0;border-radius:999px;padding:14px 24px;margin:9px 5px;background:linear-gradient(100deg,#ff4f87,#d9004c);color:white;font:700 14px Arial,sans-serif;letter-spacing:.3px;box-shadow:0 8px 18px #bd7da544;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.btn:active{transform:scale(.97)}
+.ghost{background:#fff;color:#a65b83;border:1px solid #edc4d7;box-shadow:none}
+.codeboxes{display:flex;gap:10px;justify-content:center;margin:22px 0}
+.codeboxes input{width:54px;height:60px;text-align:center;font-size:27px;border:1px solid #e9bfd3;border-radius:15px;background:#fff8fb;color:#d41455;outline:none}
+.codeboxes input:focus{border:2px solid #ce79a0}
+.progress{display:flex;gap:5px;justify-content:center;margin:0 0 24px}
+.progress span{width:22px;height:5px;border-radius:8px;background:#f0dce8}
+.progress span.done{background:#d77da3}
+.balloons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px auto}
+.balloon{width:74px;height:92px;border-radius:50% 50% 46% 46%;border:0;color:white;font:bold 15px Arial,sans-serif;cursor:pointer;position:relative;box-shadow:inset -8px -7px 0 #0000000d,0 8px 15px #a57d9b22;animation:bob 2.5s ease-in-out infinite}
+.balloon:after{content:"";position:absolute;bottom:-14px;left:35px;width:1px;height:17px;background:#c9a8bc}
+.balloon:nth-child(n){background:radial-gradient(circle at 30% 25%,#ff9bb8,#e6004f 70%);animation-delay:0s}.balloon:before{content:"♥";font-size:35px;color:#fff;position:absolute;inset:23px 0 auto;text-align:center;text-shadow:0 2px 5px #9d0036}
+@keyframes bob{50%{transform:translateY(-9px) rotate(3deg)}}
+.balloon.used{opacity:.45;transform:scale(.88)}
+.word{font-size:22px;color:#d41455;font-weight:bold;min-height:32px;margin:12px}
+.cake{font-size:90px;display:block;margin:12px auto;cursor:pointer;transition:.3s}
+.cake.off{filter:grayscale(.25);transform:scale(.96)}
+.envelope{font-size:100px;display:block;cursor:pointer;transition:.3s}
+.envelope:hover{transform:translateY(-6px)}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:480px;margin:24px auto}
+.countdown div{background:linear-gradient(160deg,#ffd5e4,#ff9fbe);border:1px solid #f46b9b;border-radius:17px;padding:14px 5px;box-shadow:0 7px 18px #df8eae22}
+.countdown strong{display:block;font:700 clamp(25px,6vw,36px) Arial,sans-serif;color:#c64f83}
+.countdown span{display:block;font:11px Arial,sans-serif;color:#96516f;margin-top:5px}
+.letter{background:#fff9f4;border:1px solid #f0d8c8;border-radius:18px;padding:22px;text-align:left;white-space:pre-line;line-height:1.85;font-size:16px;box-shadow:inset 0 0 25px #f3e3d8}
+.giftgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
+.gift{background:#fff1f6;border:1px solid #f3bfd5;border-radius:17px;padding:16px 8px;cursor:pointer;min-height:112px;color:var(--ink);transition:.2s}
+.gift:hover{transform:translateY(-3px);background:#fff0f6}
+.gift .gemoji{font-size:30px;display:block;margin-bottom:7px}
+.gift strong{font:700 13px Arial,sans-serif}
+.gift em{display:block;font-size:13px;color:#a66b89;margin-top:7px;font-style:normal;line-height:1.4}
+.hidden{display:none!important}
+#toast{min-height:24px;color:#b65f88;font:13px Arial,sans-serif}
+.confetti{position:fixed;top:-15px;width:9px;height:14px;z-index:5;pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:.1}}
+.footer{font:11px Arial,sans-serif;color:#b69aab;margin-top:24px}
+@media(max-width:420px){.panel{padding:23px 17px}.balloon{width:63px;height:80px}.giftgrid{gap:8px}.gift{min-height:105px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="sparkle" style="left:8%;top:12%">✦</div><div class="sparkle" style="right:10%;top:18%;animation-delay:2s">♡</div>
+  <div class="sparkle" style="left:12%;bottom:15%;animation-delay:1s">✧</div><div class="sparkle" style="right:9%;bottom:12%;animation-delay:3s">♡</div>
+  <main class="panel" id="panel"></main>
+</div>
+<script>
+const panel=document.getElementById('panel');
+let step=0, revealed=0, giftsOpened=0, introTimer=null;
+const stages=[
+  {label:'A tiny secret'},
+  {label:'Birthday countdown'},
+  {label:'A birthday hello'},
+  {label:'Four little words'},
+  {label:'Make a wish'},
+  {label:'A letter from Chello'},
+  {label:'Little notes from Chello'},
+  {label:'One last thing'}
+];
+function progress(){return `<div class="progress">${stages.map((s,i)=>`<span class="${i<=step?'done':''}"></span>`).join('')}</div>`}
+function confetti(){
+  const colors=['#e78db2','#b7a5e8','#e9c276','#91c9bd','#f4a7a7'];
+  for(let i=0;i<65;i++){let d=document.createElement('i');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=colors[i%colors.length];d.style.animationDelay=Math.random()*.8+'s';d.style.transform=`rotate(${Math.random()*180}deg)`;document.body.appendChild(d);setTimeout(()=>d.remove(),4000)}
+}
+function render(){
+  if(step===0){panel.innerHTML=`${progress()}<div class="kicker">A little surprise for someone special</div><div class="emoji">🔐</div><h1>Baava, this is just for you</h1><p>Before your little birthday world opens, enter the secret code only you need to know.</p><div class="codeboxes"><input maxlength="1" inputmode="numeric" aria-label="First digit"><input maxlength="1" inputmode="numeric" aria-label="Second digit"><input maxlength="1" inputmode="numeric" aria-label="Third digit"></div><div id="toast">A tiny clue: three numbers, lots of love ♡</div><button class="btn" onclick="checkCode()">Unlock my surprise ✨</button><div class="footer">Made with love, by your Chello</div>`;
+    const ins=[...panel.querySelectorAll('input')];ins.forEach((el,i)=>{el.addEventListener('input',()=>{el.value=el.value.replace(/[^0-9]/g,'').slice(0,1);if(el.value&&ins[i+1])ins[i+1].focus()});el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!el.value&&ins[i-1])ins[i-1].focus();if(e.key==='Enter')checkCode()})});ins[0].focus();
+  }
+  if(step===1){panel.innerHTML=`${progress()}<div class="emoji">💗🎈💗</div><div class="kicker">A little moment before your birthday</div><h1>Are you ready, Baava?</h1><p>Just ten seconds… then your birthday surprise begins! ❤️</p><div class="countdown" style="grid-template-columns:1fr;max-width:180px"><div><strong id="seconds" style="font-size:64px">10</strong><span>SECONDS</span></div></div><p class="small" id="countdownCaption">Waiting for your special moment… 💞</p>`;startCountdown()}
+  if(step===2){panel.innerHTML=`${progress()}<div class="kicker">It's 12:00 AM! A new birthday begins 💖</div><h1 style="font-size:clamp(34px,8vw,56px)">HAPPY BIRTHDAY, BAAVA!</h1><p>Midnight is here… and all my love is flying straight to you! ❤️🎂</p><div class="balloons" aria-label="Red heart balloons"><span class="balloon">♥</span><span class="balloon">♥</span><span class="balloon">♥</span><span class="balloon">♥</span><span class="balloon">♥</span></div><div style="font-size:48px;line-height:1.8;animation:bob 2s infinite">🧸❤️ 🧸❤️<br>🧸❤️ 🧸❤️</div><h2 style="font-size:25px">A big teddy hug for you! 🫂❤️</h2><p class="small">May your day be as lovely and special as you are. 💗</p><button class="btn" onclick="next()">Open your birthday surprises 💌</button>`;confetti()}
+  if(step===3){panel.innerHTML=`${progress()}<div class="kicker">Tap each balloon</div><h1>Four little words for you</h1><p>Every balloon is hiding a small piece of what you mean to me.</p><div class="balloons">${['You','are','my','home'].map((w,i)=>`<button class="balloon" onclick="popBalloon(this,'${w}')">♥</button>`).join('')}</div><div class="word" id="word">Tap a balloon ♡</div><p class="small" id="balloonCount">0 of 4 opened</p><button class="btn hidden" id="balloonNext" onclick="next()">A wish is waiting →</button>`}
+  if(step===4){panel.innerHTML=`${progress()}<div class="kicker">Make a birthday wish</div><h1>A little cake, just for you</h1><p>Take a moment, make your sweetest wish, then tap the cake to blow out the candles.</p><div class="cake" id="cake" onclick="blow()">🎂</div><div id="cakeMsg" class="word">Your wish moment starts now ✨</div><button class="btn hidden" id="cakeNext" onclick="next()">Read something from Chello 💌</button>`}
+  if(step===5){panel.innerHTML=`${progress()}<div class="kicker">A letter from your Chello</div><h1>Something from my heart</h1><p>There's a little letter here, written just for you.</p><div class="envelope" id="env" onclick="openLetter()">💌</div><div id="letterWrap" class="hidden"><div class="letter">My dear Baava… ❤️🫂
+
+Wish you the happiest birthday, en chellam! 🥹🎂❤️
+
+Idhu namma love pannitu unakku varra first birthday. Indha naal-la un kooda nerla irukka mudiyalanaalum, en manasu full-ah un kooda dhaan irukku. Un smile-a paathu indha birthday-a celebrate pannanum nu evlo aasai theriyuma? 🥺💗
+
+Instagram-la oru simple “Hi” la start aana namma story, innikku en life-la romba azhagana oru part-ah maarirukku. Namma first Murugan kovil visit, namma pesina chinna chinna vishayangal, namma memories — idhellam en manasula eppovume special-ah irukkum. 🛕❤️
+
+Un eyes, un paarvai, un character, unakku ego illadha gunam, nee enakku kaattura anbu… idhellame enakku romba pidikkum. Unna paakkumbodhu enakku kidaikkura andha happiness-ah words-la solla mudiyadhu. 🥹🫶
+
+Nee un dreams ellame achieve pannanum. Unakku pudicha life-ah nee build pannanum. Un happy moments-la serndhu sirikkanum; tough days-la unakku support-ah irukkanum. Nee edha achieve pannalum, un mela proud-ah irukka oruthanga irukkaanga nu marandhudadha. ❤️✨
+
+Indha birthday-va nee ippo thaniya celebrate panra… aana next birthday-ku un pakkathula un wife-ah naan irukkanum nu enakku romba aasai da. 🥺💍❤️ Un birthday cake-la candle blow pannumbodhu, adha un kooda ninnu paathu, first birthday wish sollanum. Andha naal seekiram varanum nu manasara wish panren. 🫂💗
+
+Namma rendu perum serndhu innum neraya birthdays, little trips, silly fights, cute memories, celebrations ellame share pannanum. Eppovume orutharukku oruthar purinjukittu, respect pannittu, kai vidaama irukkanum. 🤝❤️
+
+Nee enakku romba special, Baava. Un happiness, un health, un dreams ellame nalla irukkanum. Un life-la nalla vishayangal mattum nadakkanum nu en manasara wish panren. 🌷🦋
+
+Once again, happy happy happy birthday, en chella purusha! I love you so much da! ❤️😘🫂💋
+
+With lots of love, hugs and endless hearts,
+Un Chello 💗💗💗</div><button class="btn" onclick="next()">I have more for you 🎁</button></div><div class="footer">Take your time. This one's from the heart.</div>`}
+  if(step===6){panel.innerHTML=`${progress()}<div class="kicker">Little notes from your Chello</div><h1>Open these when you need a smile 💗</h1><p>Each little note has something I want you to remember. Tap them one by one.</p><div class="giftgrid">
+    <button class="gift" onclick="openNote(this,'🌷','A little reminder','You are loved, more than you know. Even on an ordinary day, you make my world feel special.')"><span class="gemoji">💌</span><strong>Note 1</strong><em>Tap to open</em></button>
+    <button class="gift" onclick="openNote(this,'✨','Your dreams','Keep believing in yourself, Baava. I hope every dream you carry finds its way to you.')"><span class="gemoji">💌</span><strong>Note 2</strong><em>Tap to open</em></button>
+    <button class="gift" onclick="openNote(this,'🫶','On tough days','You do not have to have everything figured out. Take things one step at a time. I am always cheering you on.')"><span class="gemoji">💌</span><strong>Note 3</strong><em>Tap to open</em></button>
+    <button class="gift" onclick="openNote(this,'🌙','Our little memory','That first Murugan temple visit will always have a special place in my heart. I hope we make many more memories.')"><span class="gemoji">💌</span><strong>Note 4</strong><em>Tap to open</em></button>
+    <button class="gift" onclick="openNote(this,'💗','My promise','I will keep being honest with you, respecting you, and supporting the person you are becoming.')"><span class="gemoji">💌</span><strong>Note 5</strong><em>Tap to open</em></button>
+    <button class="gift" onclick="openNote(this,'🦋','A wish for you','May this new year of your life bring calm mornings, genuine smiles, good health, and beautiful opportunities.')"><span class="gemoji">💌</span><strong>Note 6</strong><em>Tap to open</em></button>
+    </div><div class="word" id="giftMsg">0 of 6 notes opened ♡</div><button class="btn hidden" id="giftNext" onclick="next()">One last surprise… ✨</button>`}
+  if(step===7){panel.innerHTML=`${progress()}<div class="emoji">💖</div><div class="kicker">One last thing, Baava</div><h1>My favourite wish is you</h1><p>Out of all the gifts and surprises today, my biggest wish is simple: may life be kind to you, may your dreams come true, and may we keep choosing kindness, laughter and love together.</p><div style="font-size:48px;margin:18px">🧸❤️ 🧸❤️ 🧸❤️</div><div style="font-size:30px">🎈❤️🎈❤️🎈</div><div style="background:linear-gradient(135deg,#fff0f5,#ffe0eb);border:2px solid #ff8eb5;border-radius:20px;padding:22px 18px;margin:22px 0;box-shadow:0 8px 24px #d94d7b22"><div style="font-size:28px;margin-bottom:10px">💍❤️</div><div class="kicker">My biggest birthday wish</div><h2 style="font-size:24px;line-height:1.5;margin:10px 0;color:#b20d4b">Indha birthday-va nee thaniya celebrate panra… aana next birthday-ku un wife-ah un pakkathula irundhu celebrate pannanum-ngradhu dhaan en aasai. 🥺❤️</h2><p style="margin-bottom:0">Andha naal-la un kooda irundhu, un birthday cake cut panni, first wish sollanum. Indha chinna aasai nijamaaganum nu manasara wish panren. 🫂💗</p></div><h2 style="font-size:27px">Happy Birthday, Baava!</h2><p>With all my love,<br><strong>Your Chello ❤️</strong></p><button class="btn" onclick="confetti();this.textContent='A little more love, always ❤️'">Tap for one more shower of love</button><div class="footer">This little world was made just for you.</div>`;confetti()}
+}
+function checkCode(){const val=[...panel.querySelectorAll('input')].map(x=>x.value).join('');const t=document.getElementById('toast');if(val==='143'){step=1;render()}else{t.textContent='Not quite! Try the three little numbers again ♡';t.style.color='#c34f79';panel.querySelectorAll('input').forEach(x=>x.value='');panel.querySelector('input').focus()}}
+function next(){step++;render();window.scrollTo({top:0,behavior:'smooth'})}
+function popBalloon(el,word){if(el.classList.contains('used'))return;el.classList.add('used');el.textContent='♡';revealed++;document.getElementById('word').textContent=word;document.getElementById('balloonCount').textContent=`${revealed} of 4 opened`;if(revealed===4){document.getElementById('word').textContent='You are my home ❤️';document.getElementById('balloonNext').classList.remove('hidden');confetti()}}
+function blow(){const c=document.getElementById('cake');if(c.classList.contains('off'))return;c.textContent='🍰';c.classList.add('off');document.getElementById('cakeMsg').textContent='Wish sent! May your year be full of joy, Baava. ❤️';document.getElementById('cakeNext').classList.remove('hidden');confetti()}
+function openLetter(){document.getElementById('env').classList.add('hidden');document.getElementById('letterWrap').classList.remove('hidden')}
+function openNote(el,emoji,name,msg){if(el.dataset.opened)return;el.dataset.opened='1';el.innerHTML=`<span class="gemoji">${emoji}</span><strong>${name}</strong><em>${msg}</em>`;giftsOpened++;document.getElementById('giftMsg').textContent=`${giftsOpened} of 6 notes opened ♡`;if(giftsOpened===6){document.getElementById('giftNext').classList.remove('hidden');confetti()}}
+function startCountdown(){let remaining=10;const el=document.getElementById('seconds');if(el)el.textContent=remaining;const cap=document.getElementById('countdownCaption');if(cap)cap.textContent='The birthday magic is almost here… ❤️';if(introTimer)clearInterval(introTimer);introTimer=setInterval(()=>{remaining--;const n=document.getElementById('seconds');if(n)n.textContent=Math.max(remaining,0);if(remaining<=0){clearInterval(introTimer);introTimer=null;step=2;render()}},1000)}
+
+render();
+</script>
+</body>
+</html>
